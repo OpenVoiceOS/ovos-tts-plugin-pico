@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a2](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/tree/0.1.1a2) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/compare/0.1.1a1...0.1.1a2)
+
+**Merged pull requests:**
+
+- style: clear the mechanical ruff errors on dev [\#34](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/pull/34) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/tree/0.1.1a1) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/compare/0.1.0a5...0.1.1a1)
