@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/tree/0.1.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/compare/0.1.1a2...0.1.2a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#45](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/pull/45) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a2](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/tree/0.1.1a2) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/compare/0.1.1a1...0.1.1a2)
