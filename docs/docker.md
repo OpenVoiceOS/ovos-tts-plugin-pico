@@ -56,7 +56,9 @@ docker run -p 9666:9666 ghcr.io/openvoiceos/ovos-tts-plugin-pico:dev
 ```
 
 [docker-compose.yml](../docker-compose.yml) names the `latest` tag.
-To run your own build with it, replace the `image:` line with `build: .`.
+A push to the `dev` branch does not publish that tag.
+To run the image of the `dev` branch with this file, change `latest` to `dev`.
+To run your own build with this file, replace the `image:` line with `build: .`.
 
 ---
 

@@ -63,6 +63,12 @@ same("README voice row", ticked(key_rows["voice"][2]), voices)
 intro = read("docs/voices.md").split("## Voice of each language")[0]
 same("voices.md voice list", [v for v in ticked(intro) if v in voices], voices)
 same("README keys", sorted(key_rows), ["lang", "voice"])
+derived = next(ast.unparse(n.value) for n in ast.walk(methods["PicoTTS"]["__init__"])
+               if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == "self.voice")
+same("source of the default voice", derived, "get_voice_from_lang(self.lang)")
+same("README voice default", key_rows["voice"][1], "from `lang`")
+# ovos-plugin-manager sets this default, so no file of this repository holds it
+same("README lang default", key_rows["lang"][1], "the global `lang`")
 
 # language -> voice, from the prefix tests of get_voice_from_lang
 prefixes, english, gb_marks = {}, (), []
@@ -165,6 +171,7 @@ same("PICO_VOICE default", re.search(r"The default is `(.*?)`", docker)[1],
 same("server engine", f'"--engine", "{module}"' in dockerfile, True)
 workflow = read(".github/workflows/docker.yml")
 same("dev image tag", "value=dev,enable=${{ github.ref == 'refs/heads/dev' }}" in workflow, True)
+same("latest image tag of master", "value=latest,enable=${{ github.ref == 'refs/heads/master' }}" in workflow, True)
 same("compose image tag", "ovos-tts-plugin-pico:latest" in read("docker-compose.yml"), True)
 
 # the Python examples name things that exist in the source
