@@ -179,16 +179,30 @@ same("compose image tag", re.search(r"docker-compose\.yml\) names the `(\w+)` ta
 
 # the Python examples name things that exist in the source
 get_tts_args = [a.arg for a in methods["PicoTTS"]["get_tts"].args.args]
+package = entry_points["opm.tts"][module].split(":")[0]
+# ovos-plugin-manager defines synth, so no file of this repository holds it
+callable_names = {"PicoTTS", "get_tts", "synth"}
 for name in ("README.md", "docs/python.md"):
     for block in blocks(name, "python"):
         for node in ast.walk(ast.parse(block)):
             if isinstance(node, ast.ImportFrom):
-                same(f"{name} import", [a.name for a in node.names if a.name in top],
-                     [a.name for a in node.names])
-            if isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "get_tts":
-                keywords = [k.arg for k in node.keywords]
-                same(f"{name} get_tts keywords",
-                     [k for k in keywords if k in get_tts_args], keywords)
+                same(f"{name} import", (node.module, [a.name for a in node.names if a.name in top]),
+                     (package, [a.name for a in node.names]))
+            if isinstance(node, ast.Call):
+                called = getattr(node.func, "attr", getattr(node.func, "id", ""))
+                same(f"{name} call of {called}", called in callable_names, True)
+                for k in node.keywords:
+                    if called != "PicoTTS":
+                        same(f"{name} {called} keyword", k.arg if k.arg in get_tts_args else None, k.arg)
+                    if k.arg == "voice":
+                        same(f"{name} {called} voice", k.value.value in voices, True)
+
+# the names in the shell commands
+project = tomllib.loads(read("pyproject.toml"))["project"]["name"]
+same("installed package", re.findall(r"^uv pip install .*?(\S+)$", read("README.md"), re.M), [project])
+build_arg = re.search(r"^ARG (\w+)=", dockerfile, re.M)[1]
+same("build argument", set(re.findall(r"--build-arg (\w+)=|`(\w+)` build argument", docker)),
+     {(build_arg, ""), ("", build_arg)})
 
 print("NOT_RUN: the bash blocks (install, Docker, server) and the python blocks "
       "(they need a synthesis program)")
