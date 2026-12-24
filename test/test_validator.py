@@ -45,7 +45,7 @@ class TestValidateLang(unittest.TestCase):
 
 class TestValidateConnection(unittest.TestCase):
     def test_no_binary_raises_runtimeerror(self):
-        with patch("ovos_tts_plugin_pico.find_executable", return_value=None), \
+        with patch("ovos_tts_plugin_pico.which", return_value=None), \
                 self.assertRaises(RuntimeError) as caught:
             _validator("en-US").validate_connection()
         self.assertIn("PicoTTS is not installed", str(caught.exception))
@@ -58,7 +58,7 @@ class TestValidateConnection(unittest.TestCase):
                 return "/usr/bin/" + n if n == p else None
 
             with self.subTest(binary=present), \
-                    patch("ovos_tts_plugin_pico.find_executable", found):
+                    patch("ovos_tts_plugin_pico.which", found):
                 self.assertIsNone(_validator("en-US").validate_connection())
 
 
