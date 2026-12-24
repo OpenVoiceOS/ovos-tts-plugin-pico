@@ -172,7 +172,10 @@ same("server engine", f'"--engine", "{module}"' in dockerfile, True)
 workflow = read(".github/workflows/docker.yml")
 same("dev image tag", "value=dev,enable=${{ github.ref == 'refs/heads/dev' }}" in workflow, True)
 same("latest image tag of master", "value=latest,enable=${{ github.ref == 'refs/heads/master' }}" in workflow, True)
-same("compose image tag", "ovos-tts-plugin-pico:latest" in read("docker-compose.yml"), True)
+same("published image in docker.md",
+     set(re.findall(r"ghcr\.io/([\w/-]+:[\w.-]+)", docker)), {f"openvoiceos/{module}:dev"})
+same("compose image tag", re.search(r"docker-compose\.yml\) names the `(\w+)` tag", docker)[1],
+     re.search(r"image: \S+:(\S+)", read("docker-compose.yml"))[1])
 
 # the Python examples name things that exist in the source
 get_tts_args = [a.arg for a in methods["PicoTTS"]["get_tts"].args.args]

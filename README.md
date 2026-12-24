@@ -8,7 +8,7 @@ verify: python3 docs/check_examples.py
 see: docs/index.md
 -->
 
-This [OpenVoiceOS](https://github.com/OpenVoiceOS) text-to-speech plugin speaks with [PicoTTS](https://github.com/naggety/picotts).
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) text-to-speech plugin speaks with [PicoTTS](https://github.com/ihuguet/picotts).
 A program on the device makes the audio, so it needs no network connection and no API key.
 It has voices for German, English, Spanish, French and Italian.
 
@@ -29,7 +29,7 @@ On Ubuntu or a Raspberry Pi, these packages give `pico2wave`:
 sudo apt-get install libttspico0 libttspico-utils
 ```
 
-You can also build the engine from [source](https://github.com/naggety/picotts).
+You can also build the engine from [source](https://github.com/ihuguet/picotts).
 
 ## Configuration
 
