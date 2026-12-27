@@ -45,10 +45,9 @@ It takes the `voice` key.
 When the key is empty or `default`, it derives the voice from the configured language.
 The plugin does not check the value of `voice`.
 
-A voice that comes with a sentence has priority over this voice.
-OpenVoiceOS sends this voice with each sentence.
-Thus a request in a different language gets the same voice.
-[Issue #46](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/issues/46) tracks this limit.
+For each sentence, an explicit voice has priority over the requested language.
+If the voice is missing, empty or `default`, the plugin selects the voice for the requested language.
+If the request has no language or the language has no Pico voice, the plugin uses the configured voice.
 
 ## Voices that the plugin advertises
 

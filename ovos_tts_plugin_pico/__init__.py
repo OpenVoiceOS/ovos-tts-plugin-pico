@@ -38,6 +38,18 @@ class PicoTTS(TTS):
         if not self.nanotts and not self.pico2wave and not self.picotts:
             raise RuntimeError("pico2wave/pico-tts executable not found")
 
+    def _get_ctxt(self, kwargs=None):
+        # The base class fills in the configured voice before calling get_tts.
+        # Remember whether the caller actually requested a specific voice.
+        voice = (kwargs or {}).get("voice")
+        ctxt = super()._get_ctxt(dict(kwargs or {}))
+        if not voice or voice == "default":
+            lang = ctxt.synth_kwargs.get("lang")
+            # Keep the cache key and the synthesis program in sync.
+            ctxt.voice = get_voice_from_lang(lang or "") or self.voice
+            ctxt.synth_kwargs["voice"] = ctxt.voice
+        return ctxt
+
     def get_nanotts(self, sentence, wav_file, voice):
         subprocess.call(
             [self.nanotts, '-v', voice, "-o", wav_file, sentence])
