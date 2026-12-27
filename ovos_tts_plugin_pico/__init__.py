@@ -1,6 +1,6 @@
 import subprocess
 import wave
-from distutils.spawn import find_executable
+from shutil import which
 
 from ovos_plugin_manager.templates.tts import TTS, TTSValidator
 from ovos_utils import classproperty
@@ -32,9 +32,9 @@ class PicoTTS(TTS):
             self.voice = get_voice_from_lang(self.lang)
 
         # TODO support speed and pitch for nanotts
-        self.nanotts = find_executable("nanotts")
-        self.pico2wave = find_executable("pico2wave")
-        self.picotts = find_executable("pico-tts")
+        self.nanotts = which("nanotts")
+        self.pico2wave = which("pico2wave")
+        self.picotts = which("pico-tts")
         if not self.nanotts and not self.pico2wave and not self.picotts:
             raise RuntimeError("pico2wave/pico-tts executable not found")
 
@@ -100,9 +100,9 @@ class PicoTTSValidator(TTSValidator):
             raise ValueError('PicoTTS only supports ' + str(voices))
 
     def validate_connection(self):
-        if not find_executable("pico2wave") and \
-                not find_executable("pico-tts") and \
-                not find_executable("nanotts"):
+        if not which("pico2wave") and \
+                not which("pico-tts") and \
+                not which("nanotts"):
             raise RuntimeError(
                 'PicoTTS is not installed. Run: '
                 '\nsudo apt-get install libttspico0\n'
