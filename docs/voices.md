@@ -47,6 +47,7 @@ The plugin does not check the value of `voice`.
 
 For each sentence, an explicit voice has priority over the requested language.
 If the voice is missing, empty or `default`, the plugin selects the voice for the requested language.
+If a message is available and the caller omits `lang`, the session language supplies the requested language.
 If the request has no language or the language has no Pico voice, the plugin uses the configured voice.
 
 ## Voices that the plugin advertises

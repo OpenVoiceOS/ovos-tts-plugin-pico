@@ -4,6 +4,8 @@ import unittest
 import wave
 from unittest.mock import patch
 
+from ovos_bus_client.message import Message
+
 from ovos_tts_plugin_pico import PicoTTS, get_voice_from_lang
 
 
@@ -25,7 +27,12 @@ class TestSynthVoice(unittest.TestCase):
     def test_synth_voice_selection(self, call, find):
         tts = PicoTTS(config={"lang": "it-IT"})
         tts.enable_cache = False
+        message = Message("speak", context={
+            "session": {"session_id": "pico-test", "lang": "fr-FR"}
+        })
         for kwargs, expected in [
+            ({"message": message}, "fr-FR"),
+            ({"message": message, "lang": "de-DE"}, "de-DE"),
             ({"lang": "de-DE"}, "de-DE"),
             ({"lang": "de-DE", "voice": "fr-FR"}, "fr-FR"),
             ({"lang": "es-ES", "voice": "default"}, "es-ES"),
