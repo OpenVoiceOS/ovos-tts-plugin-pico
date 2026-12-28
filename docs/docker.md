@@ -44,8 +44,7 @@ For one request, the `voice` parameter selects a different voice:
 curl "http://localhost:9666/synthesize/Hallo%20Welt?voice=de-DE" --output hallo.wav
 ```
 
-The `lang` parameter does not change the voice.
-[Issue #46](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/issues/46) tracks this limit.
+When the server passes a language without a specific voice, the plugin selects the matching Pico voice.
 
 ## Published image
 

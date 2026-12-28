@@ -54,9 +54,8 @@ The two keys below go in the `ovos-tts-plugin-pico` block.
 The configured language must be German, English, Spanish, French or Italian.
 With a different language, the plugin does not load, also when you set `voice`.
 
-A request in a different language does not change the voice.
-OpenVoiceOS speaks the reply with the configured voice.
-[Issue #46](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/issues/46) tracks this limit.
+A request with a supported language selects the matching Pico voice.
+An explicit voice takes priority over the language.
 
 ## Example
 

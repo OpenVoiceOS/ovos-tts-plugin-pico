@@ -2,6 +2,9 @@ import os
 import tempfile
 import unittest
 import wave
+from unittest.mock import patch
+
+from ovos_bus_client.message import Message
 
 from ovos_tts_plugin_pico import PicoTTS, get_voice_from_lang
 
@@ -15,6 +18,35 @@ class TestVoiceMapping(unittest.TestCase):
         self.assertEqual(get_voice_from_lang("en-us"), "en-US")
         self.assertEqual(get_voice_from_lang("en-gb"), "en-GB")
         self.assertEqual(get_voice_from_lang("en-uk"), "en-GB")
+
+
+class TestSynthVoice(unittest.TestCase):
+    @patch("ovos_tts_plugin_pico.find_executable",
+           side_effect=lambda name: name if name == "pico2wave" else None)
+    @patch("ovos_tts_plugin_pico.subprocess.call")
+    def test_synth_voice_selection(self, call, find):
+        tts = PicoTTS(config={"lang": "it-IT"})
+        tts.enable_cache = False
+        message = Message("speak", context={
+            "session": {"session_id": "pico-test", "lang": "fr-FR"}
+        })
+        for kwargs, expected in [
+            ({"message": message}, "fr-FR"),
+            ({"message": message, "lang": "de-DE"}, "de-DE"),
+            ({"lang": "de-DE"}, "de-DE"),
+            ({"lang": "de-DE", "voice": "fr-FR"}, "fr-FR"),
+            ({"lang": "es-ES", "voice": "default"}, "es-ES"),
+            ({"lang": "en-uk"}, "en-GB"),
+            ({"lang": "pt-PT"}, "it-IT"),
+            ({}, "it-IT"),
+        ]:
+            with self.subTest(kwargs=kwargs):
+                call.reset_mock()
+                tts.synth("Hallo Welt", **kwargs)
+                call.assert_called_once()
+                self.assertEqual(call.call_args.args[0][:3],
+                                 ["pico2wave", "-l", expected])
+                self.assertEqual(tts._get_ctxt(kwargs).voice, expected)
 
 
 class TestPicoTTS(unittest.TestCase):

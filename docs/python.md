@@ -33,14 +33,13 @@ For a language without a voice, the plugin uses the third choice.
 ## synth
 
 The `synth` method of the base class adds a cache.
-It always sends the configured voice, unless you give a `voice` argument.
-To speak a different language with `synth`, give the voice:
+The cache and the synthesis program use the same voice.
+You can select a voice by language or pass a specific voice:
 
 ```python
-audio, phonemes = tts.synth("Hallo Welt", voice="de-DE")
+audio, phonemes = tts.synth("Hallo Welt", lang="de-DE")
+audio, phonemes = tts.synth("Hello", lang="en-US", voice="en-GB")
 ```
-
-[Issue #46](https://github.com/OpenVoiceOS/ovos-tts-plugin-pico/issues/46) tracks this limit.
 
 ## Language check
 
